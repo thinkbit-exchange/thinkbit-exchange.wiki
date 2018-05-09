@@ -191,11 +191,11 @@ URI：**/v1/handicap**
 }
 ```
 
-[$Period]: https://github.com/monkeylite/api-doc/wiki/dataformat_reference#周期参数
-[$Accuracy]: https://github.com/monkeylite/api-doc/wiki/dataformat_reference#浮点数末位保留精度
-[$Offset]: https://github.com/monkeylite/api-doc/wiki/dataformat_reference#浮点位偏移量
-[$Deal]: https://github.com/monkeylite/api-doc/wiki/dataformat_reference#成交数据单元
-[$Order]: https://github.com/monkeylite/api-doc/wiki/dataformat_reference#订单数据单元
-[$OrderLite]: https://github.com/monkeylite/api-doc/wiki/dataformat_reference#简化订单数据单元
-[$History]: https://github.com/monkeylite/api-doc/wiki/dataformat_reference#历史数据单元
-[$StatusCode]: https://github.com/monkeylite/api-doc/wiki/dataformat_reference#状态码
+[$Period]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#周期参数
+[$Accuracy]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#浮点数末位保留精度
+[$Offset]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#浮点位偏移量
+[$Deal]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#成交数据单元
+[$Order]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#订单数据单元
+[$OrderLite]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#简化订单数据单元
+[$History]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#历史数据单元
+[$StatusCode]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#状态码
