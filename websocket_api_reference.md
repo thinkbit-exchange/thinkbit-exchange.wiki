@@ -63,16 +63,18 @@ Topic URI：**/v1/ticker**
 {
     "code":0,
     "data": {
-        "current": "150.89850317",            // 现价
-        "best_buy": "150.99950894",           // 买一价
-        "best_sell": "150.0013599",           // 卖一价
-        "volume_current": "36.71364382",      // 现量
-        "volume_24h": "104144.1722226",       // 24小时成交量
-        "best_buy_amount": "56.63998835",     // 买一量
-        "best_sell_amount": "60.91023424",    // 卖一量
-        "increment": "0",                     // 24小时价格变化量
-        "time": 1525243947448,                // 时间，单位为毫秒
-        "pair": "EOS_BTC"                     // 交易对名称
+        "time": 1525927809274,                  // 时间，单位毫秒
+        "pair": "EOS_BTC",                      // 交易对名称
+        "current": "150.68411158",              // 现价
+        "volume_current": "65.47544137",        // 现量
+        "increment_24h" :"0",                   // 24小时价格变化量
+        "highest_24h": "150.99986053",          // 24小时最高价
+        "volume_24h": "636520.64962147",        // 24小时成交量
+        "lowest_24h": "150.0000316",            // 24小时最低价
+        "lowest_ask": "150.00053424",           // 卖一价
+        "lowest_ask_amount": "79.17789682",     // 卖一量
+        "highest_bid": "150.9998536",           // 买一价
+        "highest_bid_amount": "37.09795197"     // 买一量
     }
 }
 ```
@@ -105,17 +107,28 @@ Topic URI：**/v1/market**
 ```
 
 推送格式：  
-历史对象集合，请参阅：[$History][$History]，示例如下：
-
+大盘数据集合，示例如下：
 ``` javascript
 {
     "code": 0,
-    "data":[
-        $History,
+    "data": [
+        {
+            "time": 1525881600000,      // 时间，单位毫秒  
+            "values":[
+                "150.56736061",         // 起始价
+                "150.68411158",         // 结束价
+                "150.0000316",          // 最低价
+                "150.99986053",         // 最高价
+                "636520.64962147",      // 成交量
+                "95797659.63281007",    // 成交额
+                "150.56736061",         // 上一周期结束价
+                "12791",                // 成交笔数
+                "65.47544137"           // 现量
+            ],
+            "pair": "EOS_BTC"           // 交易对名称
+        },
         ...
-        $History
-    ]
-}
+        {"time":1525881600000,"values":["150.06453312","150.54050683","150.0052226","150.99869319","8069.04664474","1214571.6974991019910329","150.06453312","161","62.83798772"],"pair":"ETH_BTC"}]}
 ```
 
 
@@ -134,18 +147,34 @@ Topic URI：**/v1/history**
 ``` javascript
 {
     "action": "subscribe",
-    "pair": "ETH_BTC",      //交易交易对名称
-    "period": "1m"          //行情周期，请参阅：$period
+    "pair": "ETH_BTC",		//交易交易对名称
+    "period": "1m"				//行情周期，请参阅：$period
 }
 ```
 推送格式：  
-历史对象集合，请参阅：[$History][$History]，示例如下：
+历史数据集合，示例如下：
 
 ``` javascript
 {
     "code": 0,
-    "data":[
-        $History	// 历史数据单元
+    "data": [
+        {
+            "time": 1525929480000,  // 时间，单位毫秒
+            "values": [
+                "150.68411158",     // 起始价
+                "150.68411158",     // 结束价
+                "150.68411158",     // 最低价
+                "150.68411158",     // 最高价
+                "0",                // 成交量
+                "0",                // 成交额
+                "150.68411158",     // 上一周期结束价
+                "0",                // 成交笔数
+                "65.47544137"       // 现量
+            ],
+            "pair": "EOS_BTC"       // 交易对名称
+        },
+        ...
+        {"time":1525930020000,"values":["150.68411158","150.68411158","150.68411158","150.68411158","0","0","150.68411158","0","65.47544137"],"pair":"EOS_BTC"}
     ]
 }
 ```
@@ -172,16 +201,24 @@ Topic URI：**/v1/deal_list**
 }
 ```
 推送格式：  
-成交对象集合，请参阅：[$Deal][$Deal]，示例如下：
+成交数据集合，示例如下：
 
 ``` javascript
 {
     "code": 0,
-    "data":[
-        $Deal,
-        $Deal,
+    "data": [
+        {
+            "time": 1525926414642,    // 时间，单位毫秒
+            "values": [
+                "150.68411158",       // 成交价
+                "65.47544137"         // 成交量
+            ],
+            "side":"sell"             // 成交方向
+        },
         ...
-        $Deal
+        {"time":1525926414344,"values":["150.52814459","86.9870959"],"side":"buy"},
+        ...
+        {"time":1525926414143,"values":["150.42221019","28.64832951"],"side":"sell"}
     ]
 }
 ```
@@ -214,23 +251,33 @@ Topic URI：**/v1/handicap**
 
 | 参数名         | 类型  | 说明          |
 | :------------ | :-----|:------------- |
-| buy | 数组 | 买方订单档位集合，请参阅[$OrderLite][$OrderLite] |
-| sell | 数组 | 买方订单档位集合，请参阅[$OrderLite][$OrderLite] |
+| asks | 数组 | 卖方订单档位集合 |
+| bids | 数组 | 买方订单档位集合 |
 
-示例如下：
+示例：
 ``` javascript
 {
     "code": 0,
-    "data":{
-        "buy":[           	// 买方
-            $OrderLite,		// 简化订单数据单元
+    "data": {
+        "asks": [
+            {
+                "values": [
+                    "150.00053424",   // 卖价
+                    "79.17789682"     // 卖量
+                ]
+            },
             ...
-            $OrderLite
+            {"values":["150.00215146","35.46568449"]}
         ],
-        "sell":[          	// 卖方
-            $OrderLite,		// 简化订单数据单元
+        "bids": [
+            {
+                "values": [
+                    "150.9998536",    // 买价
+                    "37.09795197"     // 买量
+                ]
+            },
             ...
-            $OrderLite
+            {"values":["150.99885442","55.41426742"]}
         ]
     }
 }
@@ -239,8 +286,4 @@ Topic URI：**/v1/handicap**
 [$Period]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#周期参数
 [$Accuracy]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#浮点数末位保留精度
 [$Offset]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#浮点位偏移量
-[$Deal]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#成交数据单元
-[$Order]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#订单数据单元
-[$OrderLite]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#简化订单数据单元
-[$History]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#历史数据单元
 [$StatusCode]: https://github.com/thinkbit-exchange/thinkbit-exchange/wiki/dataformat_reference#状态码
